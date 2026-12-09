@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Christmas Tree</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Falling snow -->
+  <canvas id="snow"></canvas>
+
+  <!-- Header -->
+  <header>
+    <h1 class="title">Christmas Tree</h1>
+    <p class="subtitle">Hang an ornament with a message for everyone.</p>
+    <p id="countdown" class="countdown">Messages open in ...</p>
+  </header>
+
+  <!-- The tree -->
+  <main>
+    <div id="treeWrap" class="tree-wrap">
+      <svg id="tree" viewBox="0 0 400 500" aria-label="Christmas tree"></svg>
+      <div id="lights" class="lights"></div>
+      <div id="ornaments" class="ornaments"></div>
+      <div class="top-star">⭐</div>
+    </div>
+  </main>
+
+  <!-- Ornament tray and buttons -->
+  <footer class="controls">
+    <div id="tray" class="tray"></div>
+    <div class="buttons">
+      <span id="count" class="count">0 ornaments</span>
+      <button id="lightsBtn" class="btn">Lights</button>
+      <button id="shareBtn" class="btn">Share</button>
+    </div>
+  </footer>
+
+  <!-- Writing a message -->
+  <div id="writeModal" class="modal" hidden>
+    <form id="writeForm" class="card">
+      <h2>Hang your ornament</h2>
+      <label>
+        Your name
+        <input id="nameInput" type="text" maxlength="30" required autocomplete="nickname">
+      </label>
+      <label>
+        Your message
+        <textarea id="messageInput" rows="4" maxlength="200" required></textarea>
+      </label>
+      <p id="charCount" class="char-count">0 / 200</p>
+      <p class="note">Everyone can read it after Christmas. You can't edit it later.</p>
+      <p id="writeError" class="error"></p>
+      <div class="card-buttons">
+        <button type="button" id="cancelBtn" class="btn">Cancel</button>
+        <button type="submit" id="hangBtn" class="btn primary">Hang it</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Reading a message -->
+  <div id="readModal" class="modal" hidden>
+    <div class="card read-card">
+      <div id="readOrnament" class="read-ornament"></div>
+      <p id="readFrom" class="read-from"></p>
+      <p id="readMessage" class="read-message"></p>
+      <p id="readDate" class="read-date"></p>
+      <div class="card-buttons">
+        <button type="button" id="closeReadBtn" class="btn primary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Little pop-up messages -->
+  <div id="toast" class="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
